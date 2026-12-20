@@ -1,0 +1,117 @@
+created_utc: '2026-12-20T13:02:38+00:00'
+command_line: main.py --experiment all --mode main
+experiment: all
+mode: main
+n_instances: 30
+n_values_override: null
+figures_only: false
+elapsed_s: 143.18
+files:
+  results\data\exp1_baseline_raw.csv:
+    bytes: 260619
+    sha256: 371e087381b6274dab15be826aa12992c588aae719426bf1c5c570d41bfbdfd1
+  results\data\exp1_baseline_agg.csv:
+    bytes: 8985
+    sha256: e6aab2e2a06387544c4a8d90554c6da217acb096871a8307051886c51a25db9a
+  results\data\exp1_baseline_agg_feasible.csv:
+    bytes: 6254
+    sha256: 8bd7ea54b519284481470ef1f1c812356b7bc847ee0a2466895d59bffc9c32c3
+  results\data\exp1_baseline_config.yaml:
+    bytes: 3041
+    sha256: 24f5db723a38a2a07435d35b7e079c08fb63ba24e401da792e4615badef23078
+  results\data\exp2_tradeoff_raw.csv:
+    bytes: 910135
+    sha256: 405b802a4779f3c3cba7519f737bb7a85babbc4b77004cf385f94ce23f2386fa
+  results\data\exp2_tradeoff_agg.csv:
+    bytes: 30561
+    sha256: c6f88e63648eda308949e2cd4bd81efdb9ad5c9545b3d172c0161d55930b4376
+  results\data\exp2_tradeoff_agg_feasible.csv:
+    bytes: 20999
+    sha256: e4a524bc66d5d1485671b767dcdad08ef5307203e1ec73fd83408d45748f337f
+  results\data\exp2_tradeoff_config.yaml:
+    bytes: 4093
+    sha256: 6f58d0d0740185fbd05524b1a8ecfac32399a1ddcd5b67c66931ac89f08eee3c
+  results\data\exp3_network_raw.csv:
+    bytes: 2277196
+    sha256: b800c40f21fb9155132c757a5c6644a3ea53ad38e05c608716f421a421ababa5
+  results\data\exp3_network_agg.csv:
+    bytes: 78818
+    sha256: 06260aa11d7dfeee453d29275f52facdcd9128f23f74b2e9a9e0c245f853d37a
+  results\data\exp3_network_agg_feasible.csv:
+    bytes: 55156
+    sha256: 57859e09fde560997e4aedd9b4f686e5bced13d4205b21436131b2102002ecb9
+  results\data\exp3_network_config.yaml:
+    bytes: 6001
+    sha256: 42c3733d76b823e36e4a2723605c5e5d9c89cfd2daf2ed39d48ce86f7332c5b7
+  results\data\exp3_rho_C_raw.csv:
+    bytes: 386118
+    sha256: bc1827501c21af4530b29f6491b3cc52629340438bc74a56f58ae8af318b62fc
+  results\data\exp3_rho_C_agg.csv:
+    bytes: 13446
+    sha256: 09bfbd7e8537235a2a584cb85106bfa3da5795f75d4a4d2a6729186afd1028db
+  results\data\exp3_rho_C_agg_feasible.csv:
+    bytes: 9331
+    sha256: 9e03850d1fc85761e625a2ff5701074969cd0f18f75ec71bf59a2538b4cc80ec
+  results\data\exp3_rho_C_config.yaml:
+    bytes: 3382
+    sha256: 6fbaa47531b357a72c5843c1f4842a179998874942eb792deba9aaf4a169ce30
+  results\data\exp4_deadline_raw.csv:
+    bytes: 632545
+    sha256: 0f4248050e86e07a429f608224932e8388375f9a63587bba578856bc764c55b0
+  results\data\exp4_deadline_agg.csv:
+    bytes: 21327
+    sha256: 80d05f6aa42042406f0efacc37b337cbf0433a183afe57fcadab141e465fcf35
+  results\data\exp4_deadline_agg_feasible.csv:
+    bytes: 16518
+    sha256: f31df886576065ed554d6d2f86e675e925958db80a334522e52023204d5573a2
+  results\data\exp4_deadline_config.yaml:
+    bytes: 3731
+    sha256: 59f63ee2dcf3130ab7fab269788df3636deb9cea3b55364be8e4796e711e3f16
+  results\figures\fig_exp1_metrics.png:
+    bytes: 69267
+    sha256: f6ed0ef0978c4b7ac789c3ca87e0c35227bb54b46d159b896ed1c0913c0beea8
+  results\figures\fig_exp1_metrics.pdf:
+    bytes: 38462
+    sha256: 6fafb16525c12138ca610f625d38ef80adfd748b89fc90e7bf6293413c58f330
+  results\figures\fig_exp1_feasibility_runtime.png:
+    bytes: 105923
+    sha256: 12fab42e5da9477867196fae887956a5c52ba3c9ed6d829835fd0414a878cf3b
+  results\figures\fig_exp1_feasibility_runtime.pdf:
+    bytes: 40581
+    sha256: 6fbd1685beacf2f0a7979c963edd40055066b6d7dd1e6db5023ff9f218dbe8f2
+  results\figures\fig_exp2_tradeoff.png:
+    bytes: 153027
+    sha256: 84e690e19dcef0c60e5d8e8a3eb123f3b8b2640da7dcf60932ee3fa0e1aefc66
+  results\figures\fig_exp2_tradeoff.pdf:
+    bytes: 54388
+    sha256: d19b890e0fb95bc8b5cd2643e0b7abcd39dc3727a7df0eca1ab652e51b3b25ed
+  results\figures\fig_exp3_heatmaps_N10.png:
+    bytes: 147588
+    sha256: 66e15c1e07f91758dbef9c9742ccf4ace72b221841630973b7665a2249b8b15c
+  results\figures\fig_exp3_heatmaps_N10.pdf:
+    bytes: 50529
+    sha256: cdb85d97ebc3ac1ddab351350ac4bc91c0d2fdb45baf115a6367d14e7ac67579
+  results\figures\fig_exp3_heatmaps_N20.png:
+    bytes: 144406
+    sha256: c3e477e1d1dfbafbf153636ed5c7b027f7e7e3786b7b6999a460140ebe030e32
+  results\figures\fig_exp3_heatmaps_N20.pdf:
+    bytes: 49248
+    sha256: 5ac1ebeb5b222de997a3e2d84b10fed3f2bc196892930f7c6e24ee26c2f63a05
+  results\figures\fig_exp3_lines.png:
+    bytes: 158676
+    sha256: 31d79868876d3b44a82ed9bef65f08cd2185aed426f20d209459c38ddabf697a
+  results\figures\fig_exp3_lines.pdf:
+    bytes: 44598
+    sha256: 50069338992fbb333c3d7e06c35ff08e1e876147f765af468de64ccd025db422
+  results\figures\fig_exp3_rho_C.png:
+    bytes: 105303
+    sha256: 93fbd1baee84f742449239fc82b5d447e425d7871d63e9a6e79b4ef2e0390fad
+  results\figures\fig_exp3_rho_C.pdf:
+    bytes: 39574
+    sha256: 25de2630d9ace1f6a3b450f0c09c7bb1a2499e252ee3a24e7bfb5ae54b206e6c
+  results\figures\fig_exp4_deadline.png:
+    bytes: 107708
+    sha256: 20ed13d1403258807a6b0d22ff9c558deef12799379ece56db6af2ff1e07c614
+  results\figures\fig_exp4_deadline.pdf:
+    bytes: 46873
+    sha256: 5f0658b91e456319a1c778c9befb8a1027b16f3d3f51a2b2b1b7486342c72fdd

@@ -1,0 +1,111 @@
+# =============================================================================
+# default.yaml - Edge-Cloud Task Offloading (MILP) simulation configuration
+# Units are encoded in key names. Conversions to SI are done in code:
+#   Mbps -> bits/s (x 1e6) ; ms -> s (/ 1e3) ; Mbit -> bits (x 1e6) ; GiB -> MiB (x 1024)
+# Parameter origin tags:  [ASSUMPTION] simulation assumption (see proposal Table IV)
+#                         [IMPL]       implementation choice
+#                         [GENERATED]  generated workload parameter (distribution is an assumption)
+# =============================================================================
+
+project:
+  name: edge_cloud_task_offloading
+  config_version: 2
+
+# ---------------------------------------------------------------- system model
+system:
+  rho_C: 4.0 # [ASSUMPTION] Cloud/Edge relative speed, L_C = L_E / rho_C (dimensionless)
+  bandwidth_Mbps: 50.0 # [ASSUMPTION] uplink rate R (1 Mbps = 1e6 bits/s)
+  rtt_ms: 20.0 # [ASSUMPTION] RTT tau, once per offloaded batch
+  P0_W: 5.0 # [ASSUMPTION] baseline robot power
+  delta_PE_W: 5.0 # [ASSUMPTION] incremental Edge computing power
+  P_tx_W: 1.0 # [ASSUMPTION] incremental transmission power
+  edge_memory_budget_MiB: 6144 # [ASSUMPTION] 6 GiB budget (physical 8 GB); MiB (binary) units confirmed
+  kappa: 1.2 # [ASSUMPTION] deadline factor, D_max = kappa*T_min + eps
+  alpha: 0.5 # [ASSUMPTION] latency weight
+  beta: 0.5 # [ASSUMPTION] energy weight, must satisfy alpha + beta = 1
+
+# ------------------------------------------------------------ workload generator
+# Each parameter: value = clip(median * exp(sigma * Z), lower, upper), Z ~ N(0,1).
+# These are GENERATED workload parameters (assumptions), NOT measured Jetson values.
+# The published 120 ms/chunk and 1146 MiB are used only as reference anchors.
+workload:
+  latency_edge_s: # L_i^E in seconds
+    median: 0.120 # [GENERATED] anchored on 120 ms/chunk reference
+    sigma: 0.5
+    lower: 0.030
+    upper: 0.500
+  data_Mbit: # d_i in megabits (converted to bits in code)
+    median: 1.5 # [GENERATED] ~8:1 compression of raw input (assumption)
+    sigma: 0.6
+    lower: 0.25
+    upper: 12.58 # raw size of 2 RGB 512x512 uint8 images = 2*786432 B = 12.58 Mbit
+  memory_MiB: # m_i in MiB
+    median: 400.0 # [GENERATED]
+    sigma: 0.5
+    lower: 128.0
+    upper: 1146.0 # reference process memory used as an upper bound only
+
+# ------------------------------------------------------------------ tolerances
+tolerances:
+  deadline_eps_rel: 1.0e-6 # [IMPL] eps = deadline_eps_rel * T_min (seconds); replaces fixed 1e-9 s
+  verify_rel: 1.0e-6 # [IMPL] relative tolerance for independent re-verification
+  verify_abs_s: 1.0e-9 # [IMPL] absolute floor (seconds) for near-zero comparisons
+  objective_match_rel: 1.0e-6 # [IMPL] MILP vs Exhaustive objective comparison
+  weight_sum_abs: 1.0e-9 # alpha + beta == 1 check
+
+# ---------------------------------------------------------------------- solver
+solver:
+  name: HIGHS
+  time_limit_s: 300.0 # [IMPL] per-solve limit
+  mip_rel_gap: 1.0e-9 # [IMPL] tight gap so MILP can match Exhaustive Search
+  mip_abs_gap: 1.0e-9 # [IMPL]
+  mip_feasibility_tolerance: 1.0e-7 # [IMPL] tighter than HiGHS default (1e-6)
+  threads: 1 # [IMPL] deterministic, comparable runtimes
+  random_seed: 0 # [IMPL] solver seed
+  verbose: false
+
+# ----------------------------------------------------------------- reproducibility
+reproducibility:
+  base_seed: 2026 # [IMPL] instance k uses seed = base_seed + k
+  num_instances_dev: 5 # development runs
+  num_instances_main: 30 # main statistical runs
+  mode: dev # dev | main
+  common_random_numbers: true # [IMPL] same instances across sweep values and methods
+
+# -------------------------------------------------------------------- baselines
+baselines:
+  greedy:
+    order: descending_edge_latency # fixed by proposal
+    tie_break: edge # [IMPL] prefer Edge if partial objectives are equal
+
+# ------------------------------------------------------------ exhaustive search
+exhaustive_search:
+  max_tasks: 20 # [IMPL] safety guard; 2^N enumeration, never used for N = 30
+
+# ------------------------------------------------------------------ experiments
+experiments:
+  exp1_baseline_comparison:
+    N_values: [5, 10, 20, 30]
+    exhaustive_N_values: [5, 10] # [IMPL] exact reference only for small N
+    methods: [milp, all_edge, all_cloud, greedy, exhaustive]
+
+  exp2_latency_energy_tradeoff:
+    N_values: [10, 20]
+    alpha_values: [0.0, 0.2, 0.4, 0.5, 0.6, 0.8, 1.0] # beta = 1 - alpha
+
+  exp3_network_sensitivity:
+    N_values: [10, 20]
+    bandwidth_Mbps_values: [1, 5, 10, 25, 50, 100]
+    rtt_ms_values: [5, 20, 50]
+    grid: full # [IMPL] full R x tau grid (18 combinations)
+    rho_C_values: [2, 4, 8] # [IMPL] supplementary sweep (spec requires it, belongs to no experiment)
+
+  exp4_deadline_sensitivity:
+    N_values: [10, 20]
+    kappa_values: [1.0, 1.2, 1.5, 2.0, 3.0]
+
+# ----------------------------------------------------------------------- output
+output:
+  data_dir: results/data
+  figures_dir: results/figures
+  save_config_with_results: true

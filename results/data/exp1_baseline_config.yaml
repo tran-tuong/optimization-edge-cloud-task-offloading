@@ -1,0 +1,186 @@
+experiment: exp1_baseline
+created_utc: '2026-12-20T13:00:23+00:00'
+mode: main
+n_instances: 30
+seeds:
+- 2026
+- 2027
+- 2028
+- 2029
+- 2030
+- 2031
+- 2032
+- 2033
+- 2034
+- 2035
+- 2036
+- 2037
+- 2038
+- 2039
+- 2040
+- 2041
+- 2042
+- 2043
+- 2044
+- 2045
+- 2046
+- 2047
+- 2048
+- 2049
+- 2050
+- 2051
+- 2052
+- 2053
+- 2054
+- 2055
+common_random_numbers: true
+N_values:
+- 5
+- 10
+- 20
+- 30
+exhaustive_N_values:
+- 5
+- 10
+group_cols:
+- N
+- method
+settings_internal_units:
+- rho_C: 4.0
+  bandwidth_bps: 50000000.0
+  rtt_s: 0.02
+  P0_W: 5.0
+  delta_PE_W: 5.0
+  P_tx_W: 1.0
+  edge_memory_MiB: 6144.0
+  kappa: 1.2
+  alpha: 0.5
+  beta: 0.5
+python: 3.12.16
+packages:
+  numpy: 2.5.5
+  pandas: 3.1.2
+  scipy: 1.18.1
+  cvxpy: 1.9.4
+  highspy: 1.16.1
+  PyYAML: 6.0.5
+config:
+  project:
+    name: edge_cloud_task_offloading
+    config_version: 2
+  system:
+    rho_C: 4.0
+    bandwidth_Mbps: 50.0
+    rtt_ms: 20.0
+    P0_W: 5.0
+    delta_PE_W: 5.0
+    P_tx_W: 1.0
+    edge_memory_budget_MiB: 6144
+    kappa: 1.2
+    alpha: 0.5
+    beta: 0.5
+  workload:
+    latency_edge_s:
+      median: 0.12
+      sigma: 0.5
+      lower: 0.03
+      upper: 0.5
+    data_Mbit:
+      median: 1.5
+      sigma: 0.6
+      lower: 0.25
+      upper: 12.58
+    memory_MiB:
+      median: 400.0
+      sigma: 0.5
+      lower: 128.0
+      upper: 1146.0
+  tolerances:
+    deadline_eps_rel: 1.0e-06
+    verify_rel: 1.0e-06
+    verify_abs_s: 1.0e-09
+    objective_match_rel: 1.0e-06
+    weight_sum_abs: 1.0e-09
+  solver:
+    name: HIGHS
+    time_limit_s: 300.0
+    mip_rel_gap: 1.0e-09
+    mip_abs_gap: 1.0e-09
+    mip_feasibility_tolerance: 1.0e-07
+    threads: 1
+    random_seed: 0
+    verbose: false
+  reproducibility:
+    base_seed: 2026
+    num_instances_dev: 5
+    num_instances_main: 30
+    mode: dev
+    common_random_numbers: true
+  baselines:
+    greedy:
+      order: descending_edge_latency
+      tie_break: edge
+  exhaustive_search:
+    max_tasks: 20
+  experiments:
+    exp1_baseline_comparison:
+      N_values:
+      - 5
+      - 10
+      - 20
+      - 30
+      exhaustive_N_values:
+      - 5
+      - 10
+      methods:
+      - milp
+      - all_edge
+      - all_cloud
+      - greedy
+      - exhaustive
+    exp2_latency_energy_tradeoff:
+      N_values:
+      - 10
+      - 20
+      alpha_values:
+      - 0.0
+      - 0.2
+      - 0.4
+      - 0.5
+      - 0.6
+      - 0.8
+      - 1.0
+    exp3_network_sensitivity:
+      N_values:
+      - 10
+      - 20
+      bandwidth_Mbps_values:
+      - 1
+      - 5
+      - 10
+      - 25
+      - 50
+      - 100
+      rtt_ms_values:
+      - 5
+      - 20
+      - 50
+      grid: full
+      rho_C_values:
+      - 2
+      - 4
+      - 8
+    exp4_deadline_sensitivity:
+      N_values:
+      - 10
+      - 20
+      kappa_values:
+      - 1.0
+      - 1.2
+      - 1.5
+      - 2.0
+      - 3.0
+  output:
+    data_dir: results/data
+    figures_dir: results/figures
+    save_config_with_results: true

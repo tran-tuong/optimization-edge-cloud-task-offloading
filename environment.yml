@@ -1,0 +1,15 @@
+name: edge_cloud_opt
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - cvxpy
+  - highspy
+  - pyyaml
+  - pytest
+  - ipykernel
+  - jupyter
